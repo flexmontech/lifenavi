@@ -1,7 +1,7 @@
 @Flexmon Intellectual Property © FLEXMON LLC. All rights reserved. Proprietary work. Do not copy without prior written permission or signed contract.
 
 <p align="center">
-  <img src="assets/lifenavigator-home.webp" width="100%" alt="Life Navi — personal and family life management">
+  <img src="assets/lifenavigator-home.webp.png" width="100%" alt="Life Navi — personal and family life management">
 </p>
 
 <div align="center">
