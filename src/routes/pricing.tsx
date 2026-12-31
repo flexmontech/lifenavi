@@ -56,7 +56,7 @@ function Pricing() {
               <li><Check size={16} /> Career and work organisation</li>
               <li>
                 <Check size={16} /> AI Life Assistant:{" "}
-                {free ? `${free.ai_messages_per_day} messages a day, up to ${free.max_proposals} suggestions per reply` : "a daily message allowance"}
+                {free ? `${free.ai_messages_per_day} ${free.ai_messages_per_day === 1 ? "message" : "messages"} a day, up to ${free.max_proposals} suggestions per reply` : "a daily message allowance"}
               </li>
             </ul>
             {user ? (

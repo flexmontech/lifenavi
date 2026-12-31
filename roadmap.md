@@ -9,4 +9,5 @@
 - [x] Test pass and launch report (docs/launch-report.md)
 - [ ] Premium checkout, cancellation and entitlements — on hold: owner chose to launch Free-only and add payments later
 - [ ] Final assistant allowances — waits on owner; current numbers are provisional
+- [x] Temporary client testing: Free plan limited to 1 AI message per account daily, with friendly allowance wording
 - [ ] Official logo — waits on owner supplying it

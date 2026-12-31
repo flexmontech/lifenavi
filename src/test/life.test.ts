@@ -33,6 +33,11 @@ describe("Assistant suggestions stay reviewable", () => {
 });
 
 describe("Assistant allowance", () => {
+  it("provides one daily message for the temporary client testing allowance", () => {
+    expect(allowanceLeft(1, 0)).toBe(1);
+    expect(allowanceLeft(1, 1)).toBe(0);
+    expect(allowanceLeft(1, 2)).toBe(0);
+  });
   it("counts down and never goes below zero", () => {
     expect(allowanceLeft(10, 4)).toBe(6);
     expect(allowanceLeft(10, 12)).toBe(0);

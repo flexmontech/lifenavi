@@ -126,7 +126,7 @@ export function AssistantChat({ compact = false }: { compact?: boolean }) {
       if (result.ok) setNotice("");
       else if (result.reason === "allowance")
         setNotice(
-          `You’ve used today’s ${result.limit ?? ""} assistant messages. Your allowance renews tomorrow, and everything you’ve saved is still here.`,
+          "You’ve reached today’s assistant allowance. You can chat again after midnight UTC. In the meantime, your saved plans and suggestions are here for you to explore.",
         );
       else if (result.reason === "paused")
         setNotice("Your assistant is switched off. You can turn it on in Account settings.");
@@ -253,7 +253,9 @@ export function AssistantChat({ compact = false }: { compact?: boolean }) {
         <ShieldCheck size={13} />{" "}
         {left === null
           ? "Nothing is saved until you approve it."
-          : `${left} of ${plan.data?.limit ?? 0} messages left today · Nothing is saved until you approve it.`}
+          : left === 0
+            ? "Your next assistant message is available after midnight UTC · Nothing is saved until you approve it."
+            : `${left} assistant ${left === 1 ? "message" : "messages"} available today · Nothing is saved until you approve it.`}
       </small>
     </div>
   );
