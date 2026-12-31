@@ -36,3 +36,5 @@ use the editor.
 - Only `src/lib/assistant-provider.server.ts` talks to the AI provider; `assistant.functions.ts` owns allowance checks, context and saving, so the provider can be swapped without touching UI.
 - Assistant output is never saved directly: it passes `sanitizeProposals` in `src/lib/life.ts` into `ai_proposals`, and only the `approve_proposal` database function turns a pending proposal into an item.
 - Plan allowances and prices are rows in `plan_settings` and the plan comes from the `my_plan()` database function; never hard-code limits or prices in components.
+
+- Explicitly define only the two public Lovable Cloud browser connection values in Vite config so publication does not depend on local .env delivery; never include private credentials.
