@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## LifeNavigator architecture
+- Use TanStack Start file routes with shared presentation under `src/components/life`; this keeps the public site and app journey independently navigable.
+- Stage 1 uses one React context for volatile prototype state, never browser persistence or simulated account credentials; real auth, storage and AI require Stage 2 approval.
+- Keep deterministic prototype proposal rules in `src/lib/life.ts` and test approval boundaries; a future provider must return the same reviewable proposal contract.
