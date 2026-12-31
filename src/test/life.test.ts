@@ -1,32 +1,61 @@
 import { describe, it, expect } from "vitest";
-import { propose, updateProposal, approvedItems } from "@/lib/life";
-describe("Approval-first prototype", () => {
-  it("matches fitness and family intentions without forcing every module", () => {
+import { sanitizeProposals, allowanceLeft, checkInHabit, dueBucket } from "@/lib/life";
+
+describe("Assistant suggestions stay reviewable", () => {
+  const good = { kind: "task", module: "fitness", title: " Walk 20 minutes ", notes: "", date: null };
+  it("keeps a valid suggestion and trims it", () => {
+    expect(sanitizeProposals([good], 3)).toEqual([
+      { kind: "task", module: "fitness", title: "Walk 20 minutes", notes: "", item_date: null },
+    ]);
+  });
+  it("drops suggestions for unknown life areas or kinds", () => {
     expect(
-      propose("I want to improve my fitness and spend time with my family", []).map(
-        (p) => p.module,
+      sanitizeProposals(
+        [
+          { ...good, module: "banking" },
+          { ...good, kind: "payment" },
+          { ...good, title: "  " },
+        ],
+        3,
       ),
-    ).toEqual(["fitness", "family"]);
+    ).toHaveLength(0);
   });
-  it("keeps generated suggestions out of the dashboard until approved", () => {
-    expect(approvedItems(propose("Improve my fitness", []))).toHaveLength(0);
+  it("never returns more suggestions than the plan allows", () => {
+    expect(sanitizeProposals([good, good, good, good, good], 3)).toHaveLength(3);
   });
-  it("adds only an explicitly approved suggestion", () => {
-    const items = propose("Improve my fitness and family life", []);
-    const id = items[0]?.id;
-    if (!id) throw new Error("Missing proposal");
-    expect(approvedItems(updateProposal(items, id, "approved")).map((p) => p.id)).toEqual([id]);
+  it("ignores dates that are not real calendar dates", () => {
+    expect(sanitizeProposals([{ ...good, date: "next week" }], 3)[0]?.item_date).toBeNull();
+    expect(sanitizeProposals([{ ...good, date: "2027-01-04" }], 3)[0]?.item_date).toBe("2027-01-04");
   });
-  it("never adds rejected suggestions", () => {
-    const items = propose("Improve my fitness", []);
-    const id = items[0]?.id;
-    if (!id) throw new Error("Missing proposal");
-    expect(approvedItems(updateProposal(items, id, "rejected"))).toHaveLength(0);
+  it("returns nothing when the provider sends something unexpected", () => {
+    expect(sanitizeProposals("save everything", 3)).toEqual([]);
   });
-  it("supports optional interests when an intention is broad", () => {
-    expect(propose("I need a fresh start", ["family"]).map((p) => p.module)).toEqual(["family"]);
+});
+
+describe("Assistant allowance", () => {
+  it("counts down and never goes below zero", () => {
+    expect(allowanceLeft(10, 4)).toBe(6);
+    expect(allowanceLeft(10, 12)).toBe(0);
   });
-  it("allows skipping all interests with one small planning suggestion", () => {
-    expect(propose("Where do I start?", []).map((p) => p.module)).toEqual(["planner"]);
+});
+
+describe("Habit streaks", () => {
+  it("grows on consecutive days", () => {
+    expect(checkInHabit({ last_done_on: "2027-01-03", streak: 2 }, "2027-01-04").streak).toBe(3);
+  });
+  it("restarts after a missed day", () => {
+    expect(checkInHabit({ last_done_on: "2027-01-01", streak: 5 }, "2027-01-04").streak).toBe(1);
+  });
+  it("counts the same day only once", () => {
+    expect(checkInHabit({ last_done_on: "2027-01-04", streak: 3 }, "2027-01-04").streak).toBe(3);
+  });
+});
+
+describe("Reminder timing", () => {
+  it("sorts dates into overdue, today and upcoming", () => {
+    expect(dueBucket("2027-01-03", "2027-01-04")).toBe("overdue");
+    expect(dueBucket("2027-01-04", "2027-01-04")).toBe("today");
+    expect(dueBucket("2027-01-09", "2027-01-04")).toBe("soon");
+    expect(dueBucket(null, "2027-01-04")).toBe("none");
   });
 });

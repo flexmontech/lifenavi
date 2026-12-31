@@ -1,9 +1,11 @@
-# LifeNavigator Stage 1
-- [x] Original identity and photo-led marketing homepage
-- [x] Prototype registration, sign-in and interest selection
-- [x] Assistant proposal review, approval and personalised dashboard
-- [x] Module landing pages and mobile navigation
-- [x] Architecture and proposed data model for review
-- [x] Tests and desktop/mobile first-time journey checks
-
-Stage 2 is not authorised. Accounts, persistence and live AI remain future integration work.
+# LifeNavigator final launch build
+- [x] Stage 1 website and journey
+- [ ] Real accounts: sign-up, sign-in, password recovery
+- [ ] Saved data for all eight life areas, dashboard, notifications, settings
+- [ ] Live AI assistant with approvals, saved history and daily allowance
+- [ ] Floating "Ask LifeNavigator" chat, bottom-right
+- [ ] Gold header, 3D LIFE NAVIGATOR wordmark, flexible logo slot
+- [ ] Remove prototype wording everywhere
+- [ ] Pricing page: Free and Premium at US$9.99/month
+- [ ] Premium checkout, cancellation and entitlements — on hold: you chose to launch Free-only and add payments later
+- [ ] Full test pass and final launch report

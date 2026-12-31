@@ -1,4 +1,5 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   Compass,
   ArrowUpRight,
@@ -9,9 +10,14 @@ import {
   Menu,
   X,
   CalendarDays,
+  LogOut,
+  Crown,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { modules } from "@/lib/life";
+import { useSessionUser } from "./data";
+
 export function meta(
   title: string,
   description = "Navigate life. Manage what matters. A personal and family life organiser by FLEXMON.",
@@ -27,28 +33,26 @@ export function meta(
     ],
   };
 }
-export function Brand() {
+
+/**
+ * Brand lockup. The 3D wordmark carries the identity; `logo` is the slot for the
+ * official logo once it is supplied, and takes no space while it is empty.
+ */
+export function Brand({ logo }: { logo?: ReactNode }) {
   return (
-    <Link to="/" className="brand">
-      <span className="brand-mark">
-        <Compass size={27} strokeWidth={1.7} />
-      </span>
-      <span>
-        LifeNavigator<small>BY FLEXMON</small>
+    <Link to="/" className="brand" aria-label="LifeNavigator by FLEXMON — home">
+      <span className="logo-slot">{logo}</span>
+      <span className="brand-text">
+        <span className="wordmark-3d">LIFE NAVIGATOR</span>
+        <small>BY FLEXMON</small>
       </span>
     </Link>
   );
 }
-export function Prototype() {
-  return (
-    <div className="prototype">
-      <span className="status-dot" /> Stage 1 prototype · Nothing is stored after a refresh. No live
-      AI or account service.
-    </div>
-  );
-}
+
 export function MarketingHeader() {
   const [open, setOpen] = useState(false);
+  const user = useSessionUser().data;
   return (
     <header className="marketing-header">
       <div className="container nav-row">
@@ -63,14 +67,25 @@ export function MarketingHeader() {
           <a href="/#assistant" onClick={() => setOpen(false)}>
             AI Life Assistant <span className="mini-tag">AI</span>
           </a>
+          <Link to="/pricing" onClick={() => setOpen(false)}>
+            Pricing
+          </Link>
         </nav>
         <div className="nav-actions">
-          <Link to="/register" search={{ mode: "signin" }} className="sign-in">
-            Sign in
-          </Link>
-          <Link to="/register" className="button small">
-            Get started <ArrowUpRight size={16} />
-          </Link>
+          {user ? (
+            <Link to="/dashboard" className="button small">
+              My dashboard <ArrowUpRight size={16} />
+            </Link>
+          ) : (
+            <>
+              <Link to="/auth" search={{ mode: "signin" }} className="sign-in">
+                Sign in
+              </Link>
+              <Link to="/auth" search={{ mode: "signup" }} className="button small">
+                Get started <ArrowUpRight size={16} />
+              </Link>
+            </>
+          )}
           <button
             className="menu-toggle"
             aria-label={open ? "Close navigation" : "Open navigation"}
@@ -83,8 +98,21 @@ export function MarketingHeader() {
     </header>
   );
 }
+
+export function useSignOut() {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  return async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    navigate({ to: "/auth", replace: true });
+  };
+}
+
 export function Shell({ children, active }: { children: ReactNode; active: string }) {
   const [open, setOpen] = useState(false);
+  const signOut = useSignOut();
   return (
     <div className="app-shell">
       <aside className={open ? "sidebar expanded" : "sidebar"}>
@@ -119,12 +147,26 @@ export function Shell({ children, active }: { children: ReactNode; active: strin
           </Link>
         ))}
         <div className="sidebar-bottom">
-          <Link to="/module/$area" params={{ area: "notifications" }} className="side-link">
+          <Link
+            to="/module/$area"
+            params={{ area: "notifications" }}
+            className={active === "notifications" ? "side-link selected" : "side-link"}
+          >
             <Bell size={18} /> Notifications
           </Link>
-          <Link to="/module/$area" params={{ area: "settings" }} className="side-link">
+          <Link to="/pricing" className="side-link">
+            <Crown size={18} /> Plans
+          </Link>
+          <Link
+            to="/module/$area"
+            params={{ area: "settings" }}
+            className={active === "settings" ? "side-link selected" : "side-link"}
+          >
             <Settings size={18} /> Account settings
           </Link>
+          <button type="button" className="side-link" onClick={signOut}>
+            <LogOut size={18} /> Sign out
+          </button>
         </div>
       </aside>
       <main className="app-main">
@@ -141,7 +183,6 @@ export function Shell({ children, active }: { children: ReactNode; active: strin
             Back to website <ArrowUpRight size={15} />
           </Link>
         </div>
-        <Prototype />
         <div className="app-content">{children}</div>
       </main>
       <nav className="mobile-bottom">
@@ -158,7 +199,6 @@ export function Shell({ children, active }: { children: ReactNode; active: strin
           Planner
         </Link>
         <Link to="/module/$area" params={{ area: "goals" }}>
-          {" "}
           <Compass size={20} />
           Goals
         </Link>

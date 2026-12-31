@@ -61,7 +61,7 @@ function Home() {
               help from your AI Life Assistant.
             </p>
             <div className="hero-buttons">
-              <Link to="/register" className="button">
+              <Link to="/auth" search={{ mode: "signup" }} className="button">
                 Start Your Journey <ArrowUpRight size={19} />
               </Link>
               <Link to="/assistant" className="button outline">
@@ -199,7 +199,6 @@ function Home() {
                   <strong>Your AI Life Assistant</strong>
                   <small>BIG PICTURE THINKING. SMALL, SIMPLE STEPS.</small>
                 </div>
-                <span className="prototype-pill">Prototype</span>
               </div>
               <div className="demo-chat user">
                 I want to get fitter and spend more time with my family.
@@ -260,7 +259,7 @@ function Home() {
                 Meet Your AI Assistant <ArrowUpRight size={18} />
               </Link>
               <small className="honest-note">
-                Explore our guided prototype. Live AI comes in a later stage.
+                Included with every free account. Nothing is saved until you approve it.
               </small>
             </div>
           </div>
@@ -320,7 +319,7 @@ function Home() {
                 <Users size={16} /> Your family, connected
               </span>
             </div>
-            <Link to="/register" className="text-link">
+            <Link to="/auth" search={{ mode: "signup" }} className="text-link">
               Find your starting point <ArrowRight size={17} />
             </Link>
           </div>
@@ -333,8 +332,8 @@ function Home() {
             <h3>Your life. Your information. Your control.</h3>
             <p>
               Our foundation is private by design. You choose your focus, review every suggestion
-              <br className="desktop-break" /> and stay in control of what you share. This prototype
-              stores no personal data.
+              <br className="desktop-break" /> and stay in control of what you share. Your plans are
+              visible only to you.
             </p>
           </div>
           <Link to="/module/$area" params={{ area: "settings" }} className="text-link">
@@ -348,7 +347,7 @@ function Home() {
             <br />
             that feels more like you.
           </h2>
-          <Link to="/register" className="button">
+          <Link to="/auth" search={{ mode: "signup" }} className="button">
             Start Your Journey <ArrowUpRight size={19} />
           </Link>
           <p>No pressure. Just possibility.</p>
@@ -363,13 +362,13 @@ function Home() {
           <a href="#life-areas">Explore</a>
           <a href="#assistant">AI Life Assistant</a>
           <a href="#privacy">Privacy & control</a>
-          <Link to="/register">Get started</Link>
+          <Link to="/pricing">Pricing</Link>
+          <Link to="/auth" search={{ mode: "signup" }}>Get started</Link>
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} FLEXMON LLC. All rights reserved.</span>
           <span>
-            Thoughtfully designed for real life.{" "}
-            <span className="prototype-pill">Stage 1 prototype</span>
+            Thoughtfully designed for real life.
           </span>
         </div>
       </footer>

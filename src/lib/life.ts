@@ -8,6 +8,7 @@ import {
   CalendarDays,
   Target,
 } from "lucide-react";
+
 export const modules = [
   {
     id: "wellness",
@@ -16,8 +17,7 @@ export const modules = [
     icon: Heart,
     color: "teal",
     description: "Make a little more room for feeling your best.",
-    keywords: /health|wellness|wellbeing|sleep|stress|self.?care/i,
-    task: "Set aside 10 minutes for a wellbeing check-in",
+    log: { label: "Check-in", amountLabel: "Sleep (hours)", unit: "h sleep" },
   },
   {
     id: "fitness",
@@ -26,8 +26,7 @@ export const modules = [
     icon: Dumbbell,
     color: "coral",
     description: "Find your rhythm. Move towards a stronger you.",
-    keywords: /fit|exercise|walk|run|gym|workout/i,
-    task: "Plan a 20-minute walk this week",
+    log: { label: "Workout", amountLabel: "Minutes", unit: "min" },
   },
   {
     id: "finance",
@@ -36,8 +35,7 @@ export const modules = [
     icon: Wallet,
     color: "emerald",
     description: "Build clarity and confidence around your money.",
-    keywords: /money|financ|budget|expense|saving/i,
-    task: "Review your monthly spending categories",
+    log: { label: "Transaction", amountLabel: "Amount", unit: "" },
   },
   {
     id: "family",
@@ -46,8 +44,7 @@ export const modules = [
     icon: Users,
     color: "orange",
     description: "Less coordinating. More time together.",
-    keywords: /family|relationship|partner|children|kid/i,
-    task: "Choose a time for a shared family activity",
+    log: { label: "Moment", amountLabel: "", unit: "" },
   },
   {
     id: "work",
@@ -56,8 +53,7 @@ export const modules = [
     icon: BriefcaseBusiness,
     color: "blue",
     description: "Bring focus to your projects and working day.",
-    keywords: /work|business|project/i,
-    task: "Identify your most important work priority",
+    log: { label: "Note", amountLabel: "", unit: "" },
   },
   {
     id: "career",
@@ -66,8 +62,7 @@ export const modules = [
     icon: GraduationCap,
     color: "purple",
     description: "Take the next step towards a career you love.",
-    keywords: /career|job|employment|resume/i,
-    task: "Set aside time to update your career goals",
+    log: { label: "Career step", amountLabel: "", unit: "" },
   },
   {
     id: "planner",
@@ -76,8 +71,7 @@ export const modules = [
     icon: CalendarDays,
     color: "blue",
     description: "Give your days a little more direction.",
-    keywords: /week|day|plan|organis|organiz|schedule/i,
-    task: "Choose three priorities for the coming week",
+    log: { label: "Note", amountLabel: "", unit: "" },
   },
   {
     id: "goals",
@@ -86,37 +80,104 @@ export const modules = [
     icon: Target,
     color: "purple",
     description: "Turn your big intentions into small, meaningful steps.",
-    keywords: /goal|habit|develop|achiev/i,
-    task: "Write down one goal and its first small step",
+    log: { label: "Reflection", amountLabel: "", unit: "" },
   },
 ];
-export type Proposal = {
-  id: string;
+
+export const moduleIds = modules.map((m) => m.id);
+export const proposalKinds = ["goal", "task", "habit", "reminder"] as const;
+export type ProposalKind = (typeof proposalKinds)[number];
+export const kindLabels: Record<string, string> = {
+  goal: "Goal",
+  task: "Task",
+  habit: "Habit",
+  reminder: "Reminder",
+  log: "Entry",
+};
+
+export type DraftProposal = {
+  kind: ProposalKind;
   module: string;
   title: string;
-  status: "pending" | "approved" | "rejected";
-  complete: boolean;
+  notes: string;
+  item_date: string | null;
 };
-export function propose(text: string, interests: string[]): Proposal[] {
-  const relevant = modules.filter((m) => m.keywords.test(text));
-  const chosen = relevant.length ? relevant : modules.filter((m) => interests.includes(m.id));
-  return (chosen.length ? chosen : modules.filter((m) => m.id === "planner"))
-    .slice(0, 4)
-    .map((m, i) => ({
-      id: `proposal-${i}-${m.id}`,
-      module: m.id,
-      title: m.task,
-      status: "pending",
-      complete: false,
-    }));
+
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+
+/**
+ * Turns whatever an assistant provider returned into reviewable suggestions.
+ * Anything outside the known life areas or kinds is dropped, and the number is
+ * capped by the plan, so a provider can never add more than the user may review.
+ */
+export function sanitizeProposals(raw: unknown, maxProposals: number): DraftProposal[] {
+  if (!Array.isArray(raw)) return [];
+  const out: DraftProposal[] = [];
+  for (const entry of raw) {
+    if (out.length >= maxProposals) break;
+    if (!entry || typeof entry !== "object") continue;
+    const r = entry as Record<string, unknown>;
+    const kind = r["kind"];
+    const module = r["module"];
+    const title = typeof r["title"] === "string" ? r["title"].trim().slice(0, 200) : "";
+    if (!title) continue;
+    if (typeof module !== "string" || !moduleIds.includes(module)) continue;
+    if (typeof kind !== "string" || !(proposalKinds as readonly string[]).includes(kind)) continue;
+    const date = r["date"];
+    out.push({
+      kind: kind as ProposalKind,
+      module,
+      title,
+      notes: typeof r["notes"] === "string" ? r["notes"].trim().slice(0, 2000) : "",
+      item_date: typeof date === "string" && isoDate.test(date) ? date : null,
+    });
+  }
+  return out;
 }
-export function updateProposal(
-  items: Proposal[],
-  id: string,
-  status: Proposal["status"],
-): Proposal[] {
-  return items.map((p) => (p.id === id ? { ...p, status } : p));
+
+/** Messages still available today; never negative. */
+export function allowanceLeft(limit: number, used: number): number {
+  return Math.max(0, limit - used);
 }
-export function approvedItems(items: Proposal[]) {
-  return items.filter((p) => p.status === "approved");
+
+export function todayIso(now = new Date()): string {
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+export function addDays(iso: string, days: number): string {
+  const d = new Date(`${iso}T12:00:00`);
+  d.setDate(d.getDate() + days);
+  return todayIso(d);
+}
+
+/** A habit's streak grows on consecutive days, restarts after a gap, and counts a day once. */
+export function checkInHabit(
+  habit: { last_done_on: string | null; streak: number },
+  today: string,
+): { last_done_on: string; streak: number } {
+  if (habit.last_done_on === today) return { last_done_on: today, streak: habit.streak };
+  if (habit.last_done_on === addDays(today, -1))
+    return { last_done_on: today, streak: habit.streak + 1 };
+  return { last_done_on: today, streak: 1 };
+}
+
+export type DueBucket = "overdue" | "today" | "soon" | "later" | "none";
+export function dueBucket(date: string | null, today: string): DueBucket {
+  if (!date) return "none";
+  if (date < today) return "overdue";
+  if (date === today) return "today";
+  if (date <= addDays(today, 7)) return "soon";
+  return "later";
+}
+
+export function formatDate(iso: string | null): string {
+  if (!iso) return "No date";
+  return new Date(`${iso}T12:00:00`).toLocaleDateString(undefined, {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  });
 }
