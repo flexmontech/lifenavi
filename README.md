@@ -1,4 +1,8 @@
-@Flexmon Intellectual Property © FLEXMON LLC. All rights reserved. Proprietary work. Do not copy without prior written permission or signed contract.
+@Flexmon Intellectual Property © FLEXMON LLC. All rights reserved.
+
+<p align="center">
+  <img src="assets/lifenavigator-home.webp" width="100%" alt="LifeNavigator homepage — Make More of Your Life">
+</p>
 
 <div align="center">
 
@@ -10,56 +14,79 @@
 
 </div>
 
-![LifeNavigator homepage — helping individuals and families bring life's priorities together](assets/lifenavigator-home.webp)
+LifeNavigator by FLEXMON helps individuals and families bring the things that matter into one clearer, more manageable space. Organise personal goals, family priorities and everyday plans, and get thoughtful assistance when you need help deciding what comes next.
 
-## Overview
+## OVERVIEW
 
-LifeNavigator helps individuals and families organise the areas of life that matter in one accessible workspace. It brings personal goals, family priorities and wellbeing into a clearer, more manageable view, with an AI Life Assistant available to support planning and everyday decisions.
+Life is made up of connected priorities. LifeNavigator brings them into a single workspace so you can see what needs attention, make steady progress and keep important plans in view.
 
-## Core experience
+Designed for individuals and families, the experience is flexible: start with the areas that matter now and build your workspace at your own pace.
 
-- **Personal dashboard:** a central view of priorities and life areas.
-- **Goals and progress:** keep meaningful goals visible and track progress over time.
-- **Family organisation:** bring shared priorities and plans into one place.
-- **Wellbeing:** make space for the routines and habits that support everyday life.
-- **AI Life Assistant:** get conversational help with organising priorities and planning next steps.
+## CORE EXPERIENCE
 
-## How it works
+| Area | What it helps you do |
+|---|---|
+| **Personal dashboard** | See priorities, activity and progress in one place. |
+| **Life areas** | Organise the different parts of personal and family life. |
+| **Goals and plans** | Turn intentions into manageable steps and track progress. |
+| **Tasks and reminders** | Keep everyday actions and important dates visible. |
+| **Habits and wellbeing** | Build routines and make room for personal wellbeing. |
+| **Family organisation** | Keep shared priorities and plans easier to coordinate. |
+| **AI Life Assistant** | Explore ideas, organise next steps and get help with planning. |
 
-1. Create your personal workspace.
-2. Add the life areas and priorities that matter to you.
-3. Organise goals and plans at your own pace.
-4. Review progress and use the AI Life Assistant when useful.
+## HOW IT WORKS
 
-## Product principles
+1. **Create your space** — set up an account and personal workspace.
+2. **Choose what matters** — add the life areas and priorities you want to organise.
+3. **Plan at your pace** — create goals, tasks, routines and reminders.
+4. **Review and adjust** — return to your dashboard and update plans as life changes.
+5. **Ask for assistance** — use the AI Life Assistant when you want help thinking through a plan or next step.
 
-- **Clarity first:** make important priorities easier to see and manage.
-- **Flexible by design:** start with what matters and build gradually.
-- **Personal and practical:** support real-life routines without unnecessary complexity.
-- **One connected view:** bring individual and family priorities together.
+## PRODUCT PRINCIPLES
 
-## Technology
+- **Clarity first:** make important priorities easier to see.
+- **Flexible by design:** begin simply and add detail when useful.
+- **Personal and practical:** support real routines without unnecessary complexity.
+- **User-led:** keep people in control of their plans and decisions.
+- **Thoughtful AI:** review suggested actions before adding them to your personal plans.
 
-Built with a modern TypeScript and React web stack, with a responsive interface and connected application services.
+## TECHNOLOGY
 
-## Local development
+LifeNavigator is built with a modern web application stack, including:
 
-Requirements: Node.js and npm.
+- React and TypeScript
+- TanStack Start and Vite
+- Tailwind CSS and Radix UI
+- Supabase services for account and application data
+
+The implementation is kept focused on a responsive, accessible experience across desktop and mobile screens.
+
+## LOCAL DEVELOPMENT
+
+Requirements: [Bun](https://bun.sh/) and a configured application environment.
 
 ```sh
 git clone https://github.com/flexmontech/lifenavigator.git
 cd lifenavigator
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
-Additional scripts are available in `package.json`, including `build`, `lint` and `test`.
+Available project scripts include:
 
-## Product
+```sh
+bun run build
+bun run lint
+bun run test
+```
+
+Use the environment variables documented in `.env.example`. Do not commit private keys, service-role credentials or personal data.
+
+## PRODUCT
 
 **LifeNavigator by FLEXMON**
 
-A little more clarity. A lot more life.
+*A little more clarity. A lot more life.*
 
 ---
 
