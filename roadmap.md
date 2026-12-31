@@ -1,11 +1,12 @@
 # LifeNavigator final launch build
-- [x] Stage 1 website and journey
-- [ ] Real accounts: sign-up, sign-in, password recovery
-- [ ] Saved data for all eight life areas, dashboard, notifications, settings
-- [ ] Live AI assistant with approvals, saved history and daily allowance
-- [ ] Floating "Ask LifeNavigator" chat, bottom-right
-- [ ] Gold header, 3D LIFE NAVIGATOR wordmark, flexible logo slot
-- [ ] Remove prototype wording everywhere
-- [ ] Pricing page: Free and Premium at US$9.99/month
-- [ ] Premium checkout, cancellation and entitlements — on hold: you chose to launch Free-only and add payments later
-- [ ] Full test pass and final launch report
+- [x] Real accounts: sign-up, sign-in, password recovery
+- [x] Saved data for all eight life areas, dashboard, notifications, settings
+- [x] Live AI assistant with approvals, saved history and daily allowance
+- [x] Floating "Ask LifeNavigator" chat, bottom-right
+- [x] Gold header, 3D LIFE NAVIGATOR wordmark, flexible logo slot
+- [x] Prototype wording removed
+- [x] Pricing page: Free and Premium at US$9.99/month
+- [x] Test pass and launch report (docs/launch-report.md)
+- [ ] Premium checkout, cancellation and entitlements — on hold: owner chose to launch Free-only and add payments later
+- [ ] Final assistant allowances — waits on owner; current numbers are provisional
+- [ ] Official logo — waits on owner supplying it

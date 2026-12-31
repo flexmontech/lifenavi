@@ -30,6 +30,9 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## LifeNavigator architecture
-- Use TanStack Start file routes with shared presentation under `src/components/life`; this keeps the public site and app journey independently navigable.
-- Stage 1 uses one React context for volatile prototype state, never browser persistence or simulated account credentials; real auth, storage and AI require Stage 2 approval.
-- Keep deterministic prototype proposal rules in `src/lib/life.ts` and test approval boundaries; a future provider must return the same reviewable proposal contract.
+- Use TanStack Start file routes with shared presentation under `src/components/life`; public pages stay top-level and every signed-in page lives under `src/routes/_authenticated/`, so one gate protects the whole app.
+- Saved data lives in Lovable Cloud tables with owner-only row-level security; the browser reads and writes its own rows through `src/components/life/data.ts` hooks, never browser storage.
+- Goals, tasks, habits, reminders and log entries for all life areas share the single `items` table (`module` + `kind`); add columns there rather than one table per life area.
+- Only `src/lib/assistant-provider.server.ts` talks to the AI provider; `assistant.functions.ts` owns allowance checks, context and saving, so the provider can be swapped without touching UI.
+- Assistant output is never saved directly: it passes `sanitizeProposals` in `src/lib/life.ts` into `ai_proposals`, and only the `approve_proposal` database function turns a pending proposal into an item.
+- Plan allowances and prices are rows in `plan_settings` and the plan comes from the `my_plan()` database function; never hard-code limits or prices in components.

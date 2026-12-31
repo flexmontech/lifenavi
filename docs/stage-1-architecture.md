@@ -1,5 +1,7 @@
 # LifeNavigator Stage 1 architecture review
 
+> Historical Stage 1 review. The live architecture and launch status are in `docs/launch-report.md`.
+
 ## Delivered experience
 Public homepage → prototype registration → optional life-area selection → assistant → proposal review/edit/approve/reject → personal dashboard and module foundations.
 

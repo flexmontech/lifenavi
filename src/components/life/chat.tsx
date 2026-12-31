@@ -165,7 +165,7 @@ export function AssistantChat({ compact = false }: { compact?: boolean }) {
   return (
     <div className={compact ? "chat-body compact" : "chat-body"}>
       <div className="conversation" aria-live="polite">
-        {count === 0 && !sending && (
+        {count === 0 && !sending && !messages.isPending && (
           <div className="welcome-message">
             <Sparkles size={25} />
             <h3>
@@ -196,7 +196,7 @@ export function AssistantChat({ compact = false }: { compact?: boolean }) {
         {compact && <ProposalList compact />}
         <div ref={end} />
       </div>
-      {count === 0 && !sending && (
+      {count === 0 && !sending && !messages.isPending && (
         <div className="prompt-grid">
           {(compact ? starters.slice(0, 4) : starters).map((p) => (
             <button key={p} disabled={paused} onClick={() => submit(p)}>
