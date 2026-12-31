@@ -1,24 +1,26 @@
-@Flexmon Intellectual Property © FLEXMON LLC. All rights reserved.
+@Flexmon Intellectual Property © FLEXMON LLC. All rights reserved. Proprietary work. Do not copy without prior written permission or signed contract.
 
 <p align="center">
-  <img src="assets/lifenavigator-home.webp" width="100%" alt="LifeNavigator homepage — Make More of Your Life">
+  <img src="assets/lifenavigator-home.webp" width="100%" alt="Life Navi — personal and family life management">
 </p>
 
 <div align="center">
 
-# LIFENAVIGATOR
+# LIFE NAVI
 
 ### A little more clarity. A lot more life.
 
 **A personal and family life-management platform for bringing goals, plans and everyday priorities together.**
 
+[Open Life Navi](https://lifenavi.lovable.app)
+
 </div>
 
-LifeNavigator by FLEXMON helps individuals and families bring the things that matter into one clearer, more manageable space. Organise personal goals, family priorities and everyday plans, and get thoughtful assistance when you need help deciding what comes next.
+Life Navi by FLEXMON helps individuals and families bring the things that matter into one clearer, more manageable space. Organise personal goals, family priorities and everyday plans, and get thoughtful assistance when you need help deciding what comes next.
 
 ## OVERVIEW
 
-Life is made up of connected priorities. LifeNavigator brings them into a single workspace so you can see what needs attention, make steady progress and keep important plans in view.
+Life is made up of connected priorities. Life Navi brings them into a single workspace so you can see what needs attention, make steady progress and keep important plans in view.
 
 Designed for individuals and families, the experience is flexible: start with the areas that matter now and build your workspace at your own pace.
 
@@ -52,14 +54,14 @@ Designed for individuals and families, the experience is flexible: start with th
 
 ## TECHNOLOGY
 
-LifeNavigator is built with a modern web application stack, including:
+Life Navi is built with a modern web application stack, including:
 
 - React and TypeScript
 - TanStack Start and Vite
 - Tailwind CSS and Radix UI
 - Supabase services for account and application data
 
-The implementation is kept focused on a responsive, accessible experience across desktop and mobile screens.
+The implementation is focused on a responsive experience across desktop and mobile screens.
 
 ## LOCAL DEVELOPMENT
 
@@ -81,13 +83,3 @@ bun run test
 ```
 
 Use the environment variables documented in `.env.example`. Do not commit private keys, service-role credentials or personal data.
-
-## PRODUCT
-
-**LifeNavigator by FLEXMON**
-
-*A little more clarity. A lot more life.*
-
----
-
-<p align="center"><sub>@Flexmon Intellectual Property © FLEXMON LLC. All rights reserved.</sub></p>
